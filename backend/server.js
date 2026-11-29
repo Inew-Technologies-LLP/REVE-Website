@@ -1,35 +1,13 @@
 require("dotenv").config()
 
 const express = require("express")
-const mysql = require("mysql2")
 const cors = require("cors")
+const db = require("./db")
 
 const app = express()
 
 app.use(cors())
 app.use(express.json())
-
-const db = mysql.createPool({
-  host: process.env.db_host,
-  user: process.env.db_user,
-  password: process.env.db_password,
-  database: process.env.db_name,
-  port: Number(process.env.db_port),
-
-  waitForConnections: true,
-  connectionLimit: 10,
-  maxIdle: 10,
-  idleTimeout: 60000,
-  queueLimit: 0
-})
-
-db.query("SELECT 1", (err) => {
-  if (err) {
-    console.error("❌ MySQL connection failed:", err)
-  } else {
-    console.log("✅ Connected to MySQL database successfully")
-  }
-})
 
 const { S3Client, PutObjectCommand } = require("@aws-sdk/client-s3")
 const multer = require("multer")

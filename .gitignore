@@ -1,0 +1,4 @@
+node_modules
+dist
+backend/config/local.json
+.env
